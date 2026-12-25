@@ -5,6 +5,7 @@ VAGRANTFILE_API_VERSION = '2'.freeze
 PLAYBOOK = 'infrastructure/ansible/playbook-development.yml'.freeze
 
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.ssh.extra_args = ["-t", "cd /vagrant; bash --login"]
   config.vm.define 'debian', primary: true do |debian|
     debian.vm.box = 'bento/debian-9'
 
