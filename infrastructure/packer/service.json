@@ -8,7 +8,7 @@
     {
       "type": "docker",
       "name": "organisation-template-service",
-      "image": "debian:9-slim",
+      "image": "debian:12-slim",
       "commit": "true",
       "run_command": [
         "-d",
