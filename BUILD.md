@@ -4,10 +4,10 @@
 
 | Requirement | Version |
 |--|--|
-| Operating System | macOS Monterey 12.2.1 |
-| Vagrant | 2.2.19 |
-| VirtualBox | 6.1.32 r149290 (Qt5.6.3) |
-| Ansible | 2.12.2 |
+| Operating System | macOS 27.3 |
+| Vagrant | 2.4.9 |
+| VirtualBox | 7.2.24 r175303 |
+| Ansible | ansible-core 2.22.1 |
 
 ## Updating Resources
 

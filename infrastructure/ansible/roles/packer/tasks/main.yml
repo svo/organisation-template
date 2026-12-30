@@ -2,16 +2,23 @@
   apt: pkg=unzip
   become: yes
 
+- name: Determine Packer build
+  set_fact:
+    packer_build: "{{ 'amd64' if ansible_facts['architecture'] == 'x86_64' else 'arm64' }}"
+    packer_checksums:
+      amd64: 2abb95dc3a5fcfb9bf10ced8e0dd51d2a9e6582a1de1cab8ccec650101c1f9df
+      arm64: 8942f3ae887a761befd9fa29da6f689050ce46b886910a6a439d6b49b5e463ae
+
 - name: Get Packer installer
-  get_url: url=https://releases.hashicorp.com/packer/1.5.6/packer_1.5.6_linux_amd64.zip dest=/usr/local/bin/packer_1.5.6_linux_amd64.zip checksum=sha256:2abb95dc3a5fcfb9bf10ced8e0dd51d2a9e6582a1de1cab8ccec650101c1f9df
+  get_url: url=https://releases.hashicorp.com/packer/1.5.6/packer_1.5.6_linux_{{ packer_build }}.zip dest=/usr/local/bin/packer_1.5.6.zip checksum=sha256:{{ packer_checksums[packer_build] }}
   become: yes
 
 - name: Unarchive Packer
-  unarchive: src=/usr/local/bin/packer_1.5.6_linux_amd64.zip dest=/usr/local/bin mode=0755 remote_src=yes
+  unarchive: src=/usr/local/bin/packer_1.5.6.zip dest=/usr/local/bin mode=0755 remote_src=yes
   become: yes
 
 - name: Remove file packer .zip
   file:
-    path: /usr/local/bin/packer_1.5.6_linux_amd64.zip
+    path: /usr/local/bin/packer_1.5.6.zip
     state: absent
   become: yes

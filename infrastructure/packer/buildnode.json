@@ -7,7 +7,7 @@
     {
       "type": "docker",
       "name": "organisation-template-buildnode",
-      "image": "debian:9-slim",
+      "image": "debian:12-slim",
       "commit": "true",
       "run_command": [
         "-d",
